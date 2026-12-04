@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /_archive/
+Sitemap: https://erginecem.github.io/aayedek/sitemap.xml

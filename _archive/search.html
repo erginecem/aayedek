@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>Arşivde ara</title><meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="/aayedek/_url/862d961199a00cc9df5a0202d18a53eaac10b6b0e3c2af97b5b690a48ccaded3/resource.css" rel="stylesheet">
+    <link href="/aayedek/assets/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="/aayedek/assets/css/main.css" rel="stylesheet">
+
+    <style>
+      #main form {max-width: 36rem; margin-bottom: 1.25em}
+      #results a {text-decoration: underline}
+    </style></head><body>
+    <div class="container"><nav class="navbar navbar-default">
+    <div class="navbar-header">
+        <a href="/aayedek/index.html" class="navbar-brand">ALİ ARTUN</a>    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+        <ul class="nav navbar-nav">
+            <li><a class="search" href="/aayedek/_archive/search.html">ARAMA</a></li>
+            <li><a href="/aayedek/yazilar/index.html">YAZILAR</a></li><li><a href="/aayedek/kitaplar/index.html">KİTAPLAR</a></li><li><a href="/aayedek/konusmalar/index.html">KONUŞMALAR</a></li><li><a href="/aayedek/sergiler/index.html">SERGİLER</a></li><li><a href="/aayedek/ozgecmis/index.html">ÖZGEÇMİŞ</a></li>        </ul>
+    </div>
+    
+    
+</nav>
+
+
+    <main id="main" class="container"><div class="title"><h1>Arşivde ara</h1><hr class="short-line"></div>
+    <form action="/aayedek/_archive/search.html" role="search"><label for="archive-query">Arama</label>
+    <div class="input-group"><input id="archive-query" class="form-control" name="q" type="search">
+    <span class="input-group-btn"><button class="btn btn-default">Ara</button></span></div></form>
+    <p id="status" role="status"></p><div class="list"><ul id="results"></ul></div></main>
+    </div><script>
+    const query = new URLSearchParams(location.search).get('q') || '';
+    document.getElementById('archive-query').value = query;
+    const fold = text => text.toLocaleLowerCase('tr');
+    if (query.trim()) fetch('search.json').then(response => response.json()).then(items => {
+      const words = fold(query.trim()).split(/\s+/);
+      const hits = items.filter(item => words.every(word => fold(item.title + ' ' + item.text).includes(word)));
+      document.getElementById('status').textContent = hits.length + ' sonuç';
+      for (const hit of hits) {
+        const li = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = hit.file;
+        link.textContent = hit.title || hit.file;
+        li.append(link);
+        document.getElementById('results').append(li);
+      }
+    }).catch(() => document.getElementById('status').textContent = 'Arama dizini açılamadı.');
+    </script></body></html>

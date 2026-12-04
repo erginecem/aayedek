@@ -1,0 +1,55 @@
+@CHARSET "UTF-8";
+html, body {
+	background: #ffffff;
+	padding:0;
+	margin:0;
+	font-family: Arial,Helvetica,Geneva,Verdana,sans-serif; 
+	font-size: 11px; 
+	color: #333333;
+}
+
+form {padding:0;margin:0;}
+
+a:link,a:visited  {color:#ffffff;text-decoration: none;}
+a:hover {color:#cccccc;text-decoration: none;}
+
+#mainContainer {
+	width:864px;
+	margin:0;
+	margin-left:auto;
+	margin-right:auto;
+	background-color:#e6e6e6;
+}
+
+#logo {background:transparent url(http://www.aliartun.com/static/images/logo.gif) no-repeat;height:130px;}
+#menu {background-color:#e6e6e6;padding-left:10px;}
+
+#topColumn a:link,#topColumn a:visited  {color:#333333;text-decoration: none;}
+#topColumn a:hover {color:#cccccc;text-decoration: none;}
+
+/* Ana sayfa tanımları */ 
+#t2txtholder {padding:0px 35px 10px 36px;line-height:1em;}
+#t2txt {padding-top:0px;line-height:1em;}
+#t3img {width:144px;float:left;}
+#t3txtholder {width:120px;float:left;padding:0px 12px 10px 12px;}
+#t3txt {padding-top:0px;line-height:1em;}
+#t5txtholder {padding:0px 20px 10px; 20px;line-height:1em;}
+#t6txtholder {padding:0px 20px 10px; 20px;height:110px;line-height:1em;}
+.marrow {color:#ff4200;}
+
+#pdf {margin-top:3px;background:transparent url(http://www.aliartun.com/static/images/pdf.jpg) no-repeat;padding-left:15px;}
+#pdf a:link,#pdf a:visited  {color:#333333;text-decoration: none;}
+#pdf a:hover {color:#ff4400;text-decoration: none;}
+
+#mtitle {color:#333333;font-size:2em;font-weight:bold;line-height:1em;}
+#mstitle {color:#333333;font-size:1.2em;font-weight:bold;line-height:1em;padding-bottom:3px;}
+#contentTitle {color:#333333;font-size:1.3em;font-weight:bold;line-height:1em;}
+strong {font-size:1.1em;margin-bottom:0;padding-bottom:0;}
+b {font-size:1.1em;margin-bottom:0;padding-bottom:0;}
+#contentItem {margin-bottom:15px;}
+#contentItem a:link,#contentItem a:visited  {color:#333333;text-decoration: none;}
+#contentItem a:hover {color:#ff4400;text-decoration: none;}
+
+#clr {clear:both;}
+
+.alttext {padding-top:12px;}
